@@ -66,10 +66,11 @@ at the linting stage, you can auto-format the code by running:
 
 ```bash
 # Install black if not already installed
-pip install black
+pip install black==22.12.0
 
 # Auto-format code
 black ./finstruments
+black ./tests
 ```
 
 ## Documentation
