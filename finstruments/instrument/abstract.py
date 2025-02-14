@@ -20,7 +20,7 @@ class BaseInstrument(Base, ABC):
     pillar_date: Optional[date] = Field(default=None)
     denomination_currency: Optional[Currency] = Field(default=None)
     code: str
-    descriptor: str
+    descriptor: str = Field(default=None)
 
     @property
     def underlying_instrument(self) -> "BaseInstrument":
