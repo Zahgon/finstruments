@@ -53,7 +53,7 @@ class EuropeanExerciseStyle(BaseExerciseStyle):
         Returns:
             bool: True if date is equal to the expiration date, else false
         """
-        return as_of_date == self.expiration_date
+        pass
 
     def get_schedule(self) -> List[date]:
         """
@@ -62,7 +62,7 @@ class EuropeanExerciseStyle(BaseExerciseStyle):
         Returns:
             List[date]: All available dates that instrument can be exercised on - only exercise date
         """
-        return [self.expiration_date]
+        pass
 
 
 @serializable
@@ -81,7 +81,7 @@ class AmericanExerciseStyle(BaseExerciseStyle):
         Returns:
             bool: True if date is less than or equal to the expiration date, else False
         """
-        return as_of_date <= self.expiration_date
+        pass
 
     def get_schedule(self) -> List[date]:
         """
@@ -92,7 +92,7 @@ class AmericanExerciseStyle(BaseExerciseStyle):
             List[date]: All available dates that instrument can be exercised on - all dates between minimum exercise
                 date and expiration date
         """
-        return create_dates_between(self.minimum_exercise_date, self.expiration_date)
+        pass
 
 
 @serializable
@@ -111,8 +111,7 @@ class BermudanExerciseStyle(BaseExerciseStyle):
         Returns:
             bool: True if date is contained in early exercise or expiration dates
         """
-        schedule = self.get_schedule()
-        return as_of_date in schedule
+        pass
 
     def get_schedule(self) -> List[date]:
         """
@@ -123,4 +122,4 @@ class BermudanExerciseStyle(BaseExerciseStyle):
             List[date]: All available dates that instrument can be exercised on - combination of early exercise and
                 expiration dates
         """
-        return self.early_exercise_dates + [self.expiration_date]
+        pass

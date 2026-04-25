@@ -19,13 +19,4 @@ class Period(Base):
         use_enum_values = False
 
     def advance(self, as_of_date: date) -> date:
-        if self.unit == TimeUnit.DAY:
-            return as_of_date + relativedelta(days=self.n)
-        elif self.unit == TimeUnit.WEEK:
-            return as_of_date + relativedelta(weeks=self.n)
-        elif self.unit == TimeUnit.MONTH:
-            return as_of_date + relativedelta(months=self.n)
-        elif self.unit == TimeUnit.YEAR:
-            return as_of_date + relativedelta(years=self.n)
-        else:
-            raise Exception(f"TimeUnit '{self.unit}' not supported")
+        pass

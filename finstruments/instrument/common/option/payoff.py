@@ -39,18 +39,7 @@ class VanillaPayoff(BaseFixedStrikePayoff):
         Returns:
             float: Payoff result calculated using reference level and strike price
         """
-        if self.option_type == OptionType.CALL:
-            return (
-                reference_level - self.strike_price
-                if reference_level > self.strike_price
-                else 0
-            )
-        elif self.option_type == OptionType.PUT:
-            return (
-                self.strike_price - reference_level
-                if self.strike_price > reference_level
-                else 0
-            )
+        pass
 
 
 @serializable
@@ -67,7 +56,4 @@ class DigitalPayoff(BaseFixedStrikePayoff):
         Returns:
             float: Payoff result equivalent to cash_payout field
         """
-        if self.option_type == OptionType.CALL:
-            return self.cash_payout if reference_level > self.strike_price else 0
-        elif self.option_type == OptionType.PUT:
-            return self.cash_payout if self.strike_price > reference_level else 0
+        pass

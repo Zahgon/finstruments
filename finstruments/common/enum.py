@@ -359,13 +359,4 @@ class Average(BaseEnum):
             ValueError: If the input array is empty.
             Exception: If the average type is not supported.
         """
-        if not values:
-            raise ValueError("The input array cannot be empty")
-
-        if self == Average.ARITHMETIC:
-            return sum(values) / len(values)
-        elif self == Average.GEOMETRIC:
-            product = reduce(mul, values, 1)
-            return product ** (1 / len(values))
-        else:
-            raise Exception(f"Average type '{self}' not supported")
+        pass

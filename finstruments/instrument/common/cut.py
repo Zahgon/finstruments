@@ -19,7 +19,7 @@ class BaseObservationCut(Base, ABC):
 
     @validator("timezone", pre=True, allow_reuse=True)
     def parse_timezone(cls, value):
-        return timezone(value)
+        pass
 
     @abstractmethod
     def get_observation_datetime(self, as_of_date: date) -> datetime:
@@ -31,8 +31,7 @@ class NyseAMCut(BaseObservationCut):
     timezone: DstTzInfo = Field(default=timezone("US/Eastern"), init=False)
 
     def get_observation_datetime(self, as_of_date: date) -> datetime:
-        dt = date_to_datetime(as_of_date, time(9, 30, 0))
-        return self.timezone.localize(dt)
+        pass
 
 
 @serializable
@@ -40,5 +39,4 @@ class NysePMCut(BaseObservationCut):
     timezone: DstTzInfo = Field(default=timezone("US/Eastern"), init=False)
 
     def get_observation_datetime(self, as_of_date: date) -> datetime:
-        dt = date_to_datetime(as_of_date, time(16, 0, 0))
-        return self.timezone.localize(dt)
+        pass

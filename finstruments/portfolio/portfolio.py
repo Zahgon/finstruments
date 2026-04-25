@@ -31,27 +31,13 @@ class Trade(Base):
     positions: List[Position] = Field(default_factory=lambda: [])
 
     def get_expired_positions(self, as_of_date: date) -> List[Position]:
-        return [
-            x
-            for x in self.positions
-            if (x.instrument.pillar_date is not None)
-            and x.instrument.pillar_date <= as_of_date
-        ]
+        pass
 
     def filter_expired_positions(self, as_of_date: date) -> "Trade":
-        positions = [
-            x
-            for x in self.positions
-            if (x.instrument.pillar_date is None)
-            or (x.instrument.pillar_date > as_of_date)
-        ]
-
-        return Trade(positions=positions)
+        pass
 
     def filter_positions(self, ids: List[str]) -> "Trade":
-        positions = [x for x in self.positions if not (x.id in ids)]
-
-        return Trade(positions=positions)
+        pass
 
 
 @serializable
@@ -66,34 +52,20 @@ class Portfolio(Base):
         return list(set(self.positions) - set(other.positions))
 
     def get_expired_positions(self, as_of_date: date) -> List[Position]:
-        return [
-            x
-            for x in self.positions
-            if (x.instrument.pillar_date is not None)
-            and x.instrument.pillar_date <= as_of_date
-        ]
+        pass
 
     def filter_expired_positions(self, as_of_date: date) -> "Portfolio":
-        trades = [trade.filter_expired_positions(as_of_date) for trade in self.trades]
-
-        return Portfolio(trades=trades)
+        pass
 
     def filter_positions(self, ids: List[str]) -> "Portfolio":
-        trades = [trade.filter_positions(ids) for trade in self.trades]
-        # filter out empty trades
-        filtered_trades = [trade for trade in trades if len(trade.positions) > 0]
-
-        return Portfolio(trades=filtered_trades)
+        pass
 
     @property
     def positions(self) -> List[Position]:
-        trade_positions: List[List[Position]] = [x.positions for x in self.trades]
-        positions: List[Position] = list(chain(*trade_positions))
-
-        return positions
+        pass
 
     def add_trade(self, trade: Trade) -> "Portfolio":
-        return Portfolio(trades=self.trades + [trade])
+        pass
 
     def add_position(self, position: Position) -> "Portfolio":
-        return Portfolio(trades=self.trades + [Trade(positions=[position])])
+        pass

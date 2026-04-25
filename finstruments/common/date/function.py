@@ -24,7 +24,7 @@ def seconds_in_year(day_count_convention: DayCountConvention) -> float:
     Returns:
         float: Number of seconds per year based on day count convention
     """
-    return SECONDS_IN_DAY * float(day_count_convention)
+    pass
 
 
 def date_to_timestamp(as_of_date: date) -> int:

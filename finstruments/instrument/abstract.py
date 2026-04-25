@@ -30,4 +30,4 @@ class BaseInstrument(Base, ABC):
         Returns:
             BaseInstrument: BaseInstrument in "underlying" field if exists, else self
         """
-        return getattr(self, "underlying", None) or self
+        pass

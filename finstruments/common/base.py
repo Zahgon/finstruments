@@ -58,9 +58,7 @@ class Base(ABC, BaseModel):
         Returns:
             bytes: Base-64 encoded data class as bytes
         """
-        json_str = json.dumps(self.json(exclude=exclude), sort_keys=True)
-        bytes_rep = bytes(json_str, "utf-8")
-        return base64.b64encode(bytes_rep)
+        pass
 
     def __hash__(self):
         """
@@ -82,11 +80,4 @@ class Base(ABC, BaseModel):
         Returns:
             Copy of the opbject
         """
-        cls = self.__class__
-        obj_dict = copy.deepcopy(self.request_dict())
-        ignored_fields = [] if ignored_fields is None else ignored_fields
-
-        updated_fields = to_nested_dict(kwargs)
-        obj_dict = deep_update(obj_dict, updated_fields)
-        [_.unset(obj_dict, field) for field in ignored_fields]
-        return cls(**obj_dict)
+        pass
